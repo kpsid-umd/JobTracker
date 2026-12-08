@@ -1,0 +1,29 @@
+{
+  "name": "jobtracker",
+  "version": "1.0.0",
+  "description": "Sample app for Vercel",
+  "homepage": "https://github.com/kpsid-umd/JobTracker#readme",
+  "bugs": {
+    "url": "https://github.com/kpsid-umd/JobTracker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kpsid-umd/JobTracker.git"
+  },
+  "license": "ISC",
+  "author": "Siddharth Padithaya",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start":"nodemon -e '*",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14",
+    "usa-state-validator": "^1.0.6"
+  }
+}
