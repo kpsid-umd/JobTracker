@@ -1,13 +1,17 @@
 const express = require("express");
-const bodyParser = require("body-parser");
 const supabaseClient = require("@supabase/supabase-js");
 const dotenv = require("dotenv");
+const cors = require("cors");
+
+const FREEHIRE_API = "https://freehire.me/api/v1"
 
 const app = express();
 const port = 3000;
 dotenv.config();
 
-app.use(bodyParser.json());
+app.use(express.json());
+app.use(express.static("public_files"));
+app.use(require("cors")());
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
@@ -81,6 +85,7 @@ app.post("/api/applications", async (req, res) => {
 app.patch("/api/applications/:job_slug", async (req, res) => {
   const jobSlug = req.params.job_slug;
   console.log(`Attempting to update Application: ${jobSlug}`);
+  
   const { data, error } = await supabase
     .from("tracker_application")
     .update(req.body)
@@ -146,8 +151,23 @@ app.get("/api/stats", async (req, res) => {
   }
 });
 
+app.get("/api/jobs/search", async (req, res) => {
+  try{ 
+    const params = new URLSearchParams(req.query).toString();
+    const url  = `${FREEHIRE_API}/jobs/search${params ? `?${params}` : ""}`;
+
+    const response = await fetch (url);
+    const data = await response.json();
+    res.json(response.status).json(data); 
+  } catch (error){
+    console.error("Freehire API Error While Searching", error);
+    res.status(500).json({message: "Failed to fetch the jobs from Freehire API"});
+  }
+});
+
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });
 
 module.exports = app;
+
