@@ -1,11 +1,48 @@
 <!DOCTYPE html>
 <html>
-    <header>
-        Class Info
-    </header>
-    <head> Job Tracker</head>
+    <head> 
+    <title>Job Tracker</title>
+    <link rel="stylesheet" href="style.css">
 
+    </head>
     <body>
-        <h1> Test to see if it works.</h1>
+        <header id="main-navbar">
+        <div class="main-title">JobTracker</div>
+        <nav id="main-nav">
+            <button class="navbutton default" data-page= "home">Home</button>
+            <button class="navbutton" data-page= "search">Search</button>
+            <button class="navbutton" data-page= "applications">Applications</button>
+            <button class="navbutton" data-page= "about">About</button>
+            <button class="navbutton" data-page= "help">Help</button>
+        </nav>
+        </header>
+        <main class="main-container">
+            <section id="home-page" class="current-page">
+                <h1>Dashboard</h1>
+                <div id="stat-table" class="stat-table">
+                    <!--Each time page loads, it gets information from the application.jsx file.-->
+                </div>
+
+                <div class="infocard">
+                    <h2>Fast Job Search</h2>
+                    <form id="fast-job-search" class="search-form">
+                        <input type="text" id="job-search-input">
+                        <button type="submit">Search Jobs</button>
+                    </form>
+                </div>
+
+                <div class="infocard">
+                    <h2>Upcoming Interviews</h2>
+                    <div id="upcoming-interviews">Loading Upcoming Interviews</div>
+                </div>
+
+                <div class="infocard">
+                    <h2>Recently Applied and Tracked Applications</h2>
+                    <div id="home-application-list">Loading Applications</div>
+                </div>
+            </section>
+
+        </main>
+        <script src="application.js"></script>
     </body>
 </html>

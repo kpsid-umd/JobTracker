@@ -158,10 +158,36 @@ app.get("/api/jobs/search", async (req, res) => {
 
     const response = await fetch (url);
     const data = await response.json();
-    res.json(response.status).json(data); 
+    res.status(response.status).json(data); 
   } catch (error){
     console.error("Freehire API Error While Searching", error);
     res.status(500).json({message: "Failed to fetch the jobs from Freehire API"});
+  }
+});
+
+app.get ("/api/jobs/facets", async (req, res) => {
+   try{ 
+    const params = new URLSearchParams(req.query).toString();
+    const url  = `${FREEHIRE_API}/jobs/facets${params ? `?${params}` : ""}`;
+
+    const response = await fetch (url);
+    const data = await response.json();
+    res.status(response.status).json(data);
+   } catch (error){
+    console.error("Freehire API Facets Error", error);
+    res.status(500).json({message: "Failed to fetch the job facets from Freehire API"});
+   }
+});
+
+app.get ("/api/jobs/:slug", async (req, res) => {
+try{ 
+    const {slug} = req.params;
+    const response = await fetch(`${FREEHIRE_API}/jobs/${encodeURIComponent(slug)}`);
+    const data = await response.json(); 
+    res.status(response.status).json(data);
+  }catch (error){
+    console.error("FREEHIRE API Job Information Error", error);
+    res.status(500).json({message: "Couldn't retrive job details from Freehire API"});
   }
 });
 
