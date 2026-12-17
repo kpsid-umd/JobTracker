@@ -1,0 +1,82 @@
+body{
+    background-color:bisque
+}
+#main-navbar{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: lightseagreen;
+    color:white;
+    padding: 10px;
+
+}
+.main-title{
+    font-weight: bold;
+}
+
+#main-nav{
+    display:flex;
+    gap: 2px;
+}
+.navbutton{
+    background:transparent;
+    border:1px solid ;
+    padding:8px 14px;
+    cursor:pointer;
+}
+.navbutton:hover{
+    background-color: lightblue;
+}
+
+.navbutton.default{
+    font-weight: bold;
+    color:white;
+}
+
+.main-container{
+    max-width:960px;
+    margin: 24px auto;
+    padding: 0 16px;
+    color: black;
+}
+.main-container h1{
+    margin-bottom: 16px;
+}
+
+.stat_table{
+    display:grid;
+    grid-template-columns: repeat(auto-repeat, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat_table > div{
+    background-color: white;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.infocard{
+    background-color: white;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+
+}
+
+.infocard h2, .infocard h3{
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.search-form{
+    display: flex;
+    gap:10px;
+}
+
+.search-form input[type="text"]{
+    padding:5px;
+    border-radius: 6px;
+}

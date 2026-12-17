@@ -1,7 +1,7 @@
 {
   "name": "jobtracker",
   "version": "1.0.0",
-  "description": "Sample app for Vercel",
+  "description": "JobTracker Application for Vercel with Supabase backend and FreeHire API",
   "homepage": "https://github.com/kpsid-umd/JobTracker#readme",
   "bugs": {
     "url": "https://github.com/kpsid-umd/JobTracker/issues"
@@ -11,7 +11,7 @@
     "url": "git+https://github.com/kpsid-umd/JobTracker.git"
   },
   "license": "ISC",
-  "author": "Siddharth Padithaya",
+  "author": "Siddharth Padithaya and Eugene Marfo",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
