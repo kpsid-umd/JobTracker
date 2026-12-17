@@ -43,14 +43,14 @@ body{
     margin-bottom: 16px;
 }
 
-.stat_table{
+.stat-table{
     display:grid;
-    grid-template-columns: repeat(auto-repeat, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: 12px;
     margin-bottom: 20px;
 }
 
-.stat_table > div{
+.stat-table > div{
     background-color: white;
     padding: 14px;
     border-radius: 8px;
