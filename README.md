@@ -1,6 +1,28 @@
-Hello,
+# Job Tracker
+Welcome to our **JobTracker** application!
+JobTracker helps college students and recent graduates find jobs and internships, save jobs they are interested in, and track their application status through **Saved**, **Applied**, **Interview**, **Offer**, or **Rejected** job labels.
 
-Welcome to our JobTracker Application.
-For this Project, we use the FreeHire API: https://freehire.me/docs/api
-We used Supabase and Vercel for Backend and Deployment. 
-Visit our JobTracker Website: https://job-tracker-neon-theta.vercel.app/
+**Live Website:** https://job-tracker-neon-theta.vercel.app/
+
+# Team Members
+* Siddharth Padithaya
+* Eugene Marfo
+
+# Technology Decisions
+**Frontend:** HTML, CSS, JavaScript, Chart.js, and Swiper
+
+**Backend:** Node.js, Express
+
+**Database:** Supabase
+
+**API:** https://freehire.me/docs/api#description/introduction
+
+**Website Deployment:** Vercel
+
+*Initially planned to use React for the frontend, but chose to use HTML, CSS, and JavaScript for a simpler setup, faster development, and easier deployment.*
+
+# Application Features
+* **Dashboard:** Displays job application statistics with a breakdown chart using Chart.js, upcoming interviews, recently tracked applications, and a search bar for fast job searching.
+* **Job Search:** Pulls live job and internship postings from the FreeHire API with search and filtering, allowing users to save postings on the job tracker application.
+* **Applications:** View submitted applications, their statuses (Saved, Applied, Interview, Offer, Rejected), manage notes, and remove tracked applications.
+* **About & Help:** Project overview and usage info for best application efficiency. 
