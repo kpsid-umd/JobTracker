@@ -155,3 +155,9 @@ body{
     justify-content: center;
     margin: 16px 0;
 }
+
+#job-slide{
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0 40px;
+}

@@ -1,12 +1,9 @@
-// ---------- Page switching ----------
 function showPage(pageName) {
-  // hide every page, then show the one that was asked for
   document.querySelectorAll(".main-container section").forEach((section) => {
     section.classList.remove("current-page");
   });
   document.getElementById(pageName + "-page").classList.add("current-page");
 
-  // the "default" class marks the nav button of the page you are on
   document.querySelectorAll(".navbutton").forEach((button) => {
     button.classList.toggle("default", button.dataset.page === pageName);
   });
@@ -18,7 +15,6 @@ document.querySelectorAll(".navbutton").forEach((button) => {
   };
 });
 
-// The Fast Job Search form sends you to the Search page and runs the search
 document.getElementById("fast-job-search").onsubmit = function () {
   document.getElementById("search-keyword").value = document
     .getElementById("job-search-input")
@@ -28,7 +24,6 @@ document.getElementById("fast-job-search").onsubmit = function () {
   return false;
 };
 
-// ---------- Dashboard ----------
 let statsChart = null;
 
 async function loadStatistics() {
@@ -72,44 +67,43 @@ async function loadStatistics() {
   });
 }
 
-// ---------- Search page ----------
 const SEARCH_LIMIT = 10;
 let searchOffset = 0;
 let searchTotal = 0;
 
 function companyName(job) {
-  // some postings (like the EURES ones) have an empty company
   return job["company"] || "Company not listed";
 }
 
-function cleanText(text) {
-  // full_time -> full time
-  return String(text).replace(/_/g, " ");
-}
-
-function jobDetails(job) {
-  const enrichment = job["enrichment"] || {};
-  const parts = [
-    job["location"],
-    job["work_mode"],
-    job["employment_type"] || enrichment["employment_type"],
-    job["experience_level"] || enrichment["seniority"],
-  ];
-  const text = parts.filter((part) => part).map(cleanText).join(" • ");
-
-  if (job["posted_at"]) {
-    const posted = new Date(job["posted_at"]).toLocaleDateString();
-    return text ? `${text} • Posted ${posted}` : `Posted ${posted}`;
+function detailedJobs(jobs) {
+  let details = "";
+ if(jobs.location){
+  details = jobs.location;
+ }
+  if(jobs.work_mode){
+    details = details + " - " + jobs.work_mode;
   }
-  return text;
-}
+  if(jobs.employment_type){
+    details = details + " - " + jobs.employment_type;
+  }
+  return details;
+ }
+const slider = new Swiper("#job-slide", {
+  slidesPerView: 2,
+  spaceBetween: 14,
+  navigation:{
+    nextEl:".swiper-button-next",
+    prevEl:".swiper-button-prev"
+  }
 
+});
 async function searchJobs(offset) {
   searchOffset = offset;
   const message = document.getElementById("search-message");
-  const results = document.getElementById("search-results");
+  const progressTracker = document.querySelector("#job-slide .swiper-wrapper");
+
   message.innerHTML = "Searching...";
-  results.innerHTML = "";
+  progressTracker.innerHTML = "";
 
   const params = new URLSearchParams();
   const keyword = document.getElementById("search-keyword").value.trim();
@@ -148,8 +142,10 @@ async function searchJobs(offset) {
     }
 
     message.innerHTML = `${searchTotal.toLocaleString()} jobs found`;
-    jobs.forEach((job) => results.appendChild(makeJobCard(job)));
+    jobs.forEach((job) => progressTracker.appendChild(makeJobCard(job)));
     updateSearchPages(jobs.length);
+    slider.update();
+    slider.slideTo(0);
   } catch (error) {
     console.log(error);
     message.innerHTML = "Something went wrong while searching";
@@ -159,7 +155,7 @@ async function searchJobs(offset) {
 
 function makeJobCard(job) {
   const card = document.createElement("div");
-  card.setAttribute("class", "job-card");
+  card.setAttribute("class", "job-card swiper-slide");
 
   const title = document.createElement("h3");
   const postingLink = job["url"] || job["apply_url"];
@@ -179,7 +175,7 @@ function makeJobCard(job) {
 
   const details = document.createElement("p");
   details.setAttribute("class", "job-meta");
-  details.textContent = jobDetails(job);
+  details.textContent = detailedJobs(job);
 
   const buttons = document.createElement("div");
   buttons.setAttribute("class", "job-buttons");
