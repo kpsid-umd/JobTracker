@@ -21,25 +21,36 @@
     </header>
     <main class="main-container">
       <section id="home-page" class="current-page">
-        <h1>Dashboard</h1>
-        <div id="stat-table" class="stat-table"></div>
-        <canvas id="stat-chart" width="400" height="150"></canvas>
-
-        <div class="infocard">
-          <h2>Fast Job Search</h2>
+        <div class="dashboard-header">
+          <div>
+            <h1>Dashboard</h1>
+          </div>
           <form id="fast-job-search" class="search-form">
             <input type="text" id="job-search-input" />
-            <button type="submit">Search Jobs</button>
+            <button type="submit">Fast Job Search</button>
           </form>
         </div>
-        <div class="infocard">
-          <h2>Upcoming Interviews</h2>
-          <div id="upcoming-interviews">Loading Upcoming Interviews</div>
-        </div>
 
-        <div class="infocard">
-          <h2>Recently Applied and Tracked Applications</h2>
-          <div id="home-application-list">Loading Applications</div>
+        <div id="stat-table" class="stat-table"></div>
+        <div class="dashboard-grid">
+          <div class="infocard">
+            <h2>Application Breakdown</h2>
+            <div class="chart-wrapper">
+              <canvas id="stat-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="grid-right">
+            <div class="infocard">
+              <h2>Upcoming Interviews</h2>
+              <div id="upcoming-interviews">Loading Upcoming Interviews</div>
+            </div>
+
+            <div class="infocard">
+              <h2>Recently Applied Applications</h2>
+              <div id="home-application-list">Loading Applications</div>
+            </div>
+          </div>
         </div>
 
         <div class="infocard">
