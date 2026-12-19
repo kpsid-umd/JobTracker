@@ -43,6 +43,14 @@ body{
     margin-bottom: 16px;
 }
 
+.main-container section{
+    display:none;
+}
+
+.main-container section.current-page{
+    display:block;
+}
+
 .stat-table{
     display:grid;
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -73,10 +81,38 @@ body{
 
 .search-form{
     display: flex;
+    flex-wrap: wrap;
     gap:10px;
 }
 
 .search-form input[type="text"]{
     padding:5px;
     border-radius: 6px;
+}
+
+.job-card{
+    background-color:whitesmoke;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+}
+
+.job-card h3{
+    margin: 0 0 4px 0;
+}
+
+.job-company{
+    font-weight: bold;
+    margin:0 0 4px 0;
+}
+
+.job-meta{
+    margin: 0 0 10px 0;
+    color:darkgrey;
+}
+
+.job-button{
+    display:flex;
+    gap: 10px;
+    align-items:center;
 }

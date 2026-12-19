@@ -47,6 +47,36 @@
           <div id="help-information"></div>
         </div>
       </section>
+      <section id="search-page">
+        <h1>Job Search</h1>
+        <form id="search-form" class="search-form">
+          <input type="text" id="search-keyword" placeholder="Keyword, like developer" />
+          <select id="search-employment">
+            <option value="">Any type</option>
+            <option value="internship">Internship</option>
+            </select>
+            <select id="search-workmode">
+            <option value="">Work Setting</option>
+            <option value="remote">Remote</option>
+            <option value="onsite">Onsite</option>
+            <option value="hybrid">Hybrid</option>
+          </select>
+          <input type="text" id="search-country" maxlength="2" placeholder="Country, like us" />
+          <button type="submit">Search</button>
+        </form>
+        <div id="search-message"></div>
+         <div id="search-results"></div>
+          <div id="search-pages" class="search-pages">
+          <button id="search-prev">Prev</button>
+          <span id="search-page-info"></span>
+          <button id="search-next">Next</button>
+        </div>
+        <div id="job-slide" class="swiper">
+          <div class="swiper-wrapper"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
