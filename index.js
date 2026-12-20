@@ -20,7 +20,7 @@ const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 app.get("/api/applications", async (req, res) => {
   console.log("Attempting to get all Applications");
 
-  const { data, error } = await supabase.from("tracker_application").select();
+  const { data, error } = await supabase.from("tracker_application").select().order("applied_date", {ascending: false, nullsFirst:false});
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -57,6 +57,7 @@ app.post("/api/applications", async (req, res) => {
 
   const { data, error } = await supabase
     .from("tracker_application")
+
     .insert([
       {
         job_slug: jobSlug,
@@ -88,7 +89,7 @@ app.patch("/api/applications/:job_slug", async (req, res) => {
   
   const { data, error } = await supabase
     .from("tracker_application")
-    .update(req.body)
+    .update({status: req.body.status })
     .eq("job_slug", jobSlug)
     .select();
 

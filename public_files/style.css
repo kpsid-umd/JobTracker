@@ -156,8 +156,9 @@ body{
     margin: 16px 0;
 }
 
-#job-slide{
-    max-width: 100%;
-    overflow: hidden;
-    padding: 0 40px;
-}
+    #job-slide{
+        width:100%;
+        max-width: 100%;
+        overflow: hidden;
+        padding: 0 40px;
+    }

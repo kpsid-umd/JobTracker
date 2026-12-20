@@ -60,6 +60,8 @@ async function loadStatistics() {
       ],
     },
     options: {
+      responsive: true,
+      maintainAspectRatio: false,
       scales: {
         y: { beginAtZero: true, ticks: { stepSize: 1 } },
       },
@@ -77,25 +79,30 @@ function companyName(job) {
 
 function detailedJobs(jobs) {
   let details = "";
- if(jobs.location){
-  details = jobs.location;
- }
-  if(jobs.work_mode){
+  if (jobs.location) {
+    details = jobs.location;
+  }
+  if (jobs.work_mode) {
     details = details + " - " + jobs.work_mode;
   }
-  if(jobs.employment_type){
+  if (jobs.employment_type) {
     details = details + " - " + jobs.employment_type;
   }
   return details;
- }
+}
 const slider = new Swiper("#job-slide", {
   slidesPerView: 2,
   spaceBetween: 14,
-  navigation:{
-    nextEl:".swiper-button-next",
-    prevEl:".swiper-button-prev"
-  }
-
+  observer: true,
+  observeParents: true,
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+  pagination: {
+    el: ".swiper-pagination",
+    clickable: true,
+  },
 });
 async function searchJobs(offset) {
   searchOffset = offset;
@@ -223,10 +230,10 @@ async function saveJob(job, status, buttonArea) {
 
     if (res.ok) {
       buttonArea.innerHTML = "";
-      note.textContent =
-        status === "applied" ? "Saved as Applied ✓" : "Saved ✓";
+      note.textContent = status === "applied" ? "Saved as Applied " : "Saved ";
       buttonArea.appendChild(note);
       loadStatistics();
+      loadApplications();
     } else {
       note.textContent = "Could not save (it may already be saved)";
       buttonArea.appendChild(note);
@@ -265,4 +272,95 @@ document.getElementById("search-next").onclick = function () {
 };
 updateSearchPages(0);
 
+async function loadApplications() {
+  const upcoming = document.getElementById("upcoming-interviews");
+  const recent = document.getElementById("home-application-list");
+  const applist = document.getElementById("applications-list");
+
+  try {
+    const res = await fetch("/api/applications");
+    const json = await res.json();
+    const apps = Array.isArray(json) ? json : json.data || [];
+
+    const interviews = apps.filter((app) => app.status == "interview");
+    if (interviews.length == 0) {
+      upcoming.innerHTML =
+        "<p> No upcoming interviews yet. Apply to more positions to get invited for an interview.</p>";
+    } else {
+      upcoming.innerHTML = "";
+      interviews.forEach((app) => {
+        const div = document.createElement("div");
+        div.className = "job-card";
+        div.innerHTML = `<strong>${app.job_title}</strong> - ${app.company}`;
+        upcoming.appendChild(div);
+      });
+    }
+
+    const recentApps = apps.slice(0, 5);
+    if (recentApps.length === 0) {
+      recent.innerHTML = "<p> No applications saved yet.</p>";
+    } else {
+      recent.innerHTML = "";
+      recentApps.forEach((app) => {
+        const div = document.createElement("div");
+        div.className = "job-card";
+        div.innerHTML = `<strong>${app.job_title}</strong> (${app.status}) <br>${app.company}`;
+        recent.appendChild(div);
+      });
+    }
+    if (apps.length == 0) {
+      applist.innerHTML =
+        "<p> No applications yet, apply for more jobs from the Search Page to update!</p>";
+    } else {
+      applist.innerHTML = "";
+      apps.forEach((app) => {
+        const card = document.createElement("div");
+        card.className = "job-card";
+        const dateinfo = app.applied_date
+          ? `| Applied: ${app.applied_date}`
+          : "";
+        card.innerHTML = `<h3>${app.job_title}</h3><p class="job-company">${app.company}</p><p class="job-meta">Status: ${app.status}${dateinfo}</p>`;
+
+        const select = document.createElement("select");
+        ["saved", "applied", "interview", "offer", "rejected"].forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = s;
+          if (app.status === s) opt.selected = true;
+          select.appendChild(opt);
+        });
+        const update_button = document.createElement("button");
+        update_button.textContent = "Update";
+        update_button.onclick = async function () {
+          const res = await fetch(
+            `/api/applications/${encodeURIComponent(app.job_slug)}`,
+            {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: select.value }),
+            },
+          );
+          if (res.ok) {
+            loadStatistics();
+            loadApplications();
+          } else {
+            const errText = await res.text();
+            console.error("Update failed:", res.status, errText);
+            alert(`Update failed (${res.status})`);
+          }
+        };
+        card.appendChild(select);
+        card.appendChild(update_button);
+        applist.appendChild(card);
+      });
+    }
+  } catch (error) {
+    console.log(error);
+    upcoming.innerHTML = "Could not load Interviews";
+    recent.innerHTML = "Could not load Applications";
+    applist.innerHTML = "Could not load Applications";
+  }
+}
+
 loadStatistics();
+loadApplications();
